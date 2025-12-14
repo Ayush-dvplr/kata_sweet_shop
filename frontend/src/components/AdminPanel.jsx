@@ -2,6 +2,11 @@ import { useState, useEffect } from 'react';
 import { sweetsAPI, uploadAPI } from '../api/api';
 import { X, Upload, Plus } from 'lucide-react';
 
+const CATEGORIES = [
+  "chocolate", "candy", "cookies", "cakes", "pastries",
+  "ice cream", "milk made", "dry fruits", "baked", "others"
+];
+
 const AdminPanel = ({ onClose, editingSweet }) => {
   const [formData, setFormData] = useState({
     name: '',
@@ -114,7 +119,7 @@ const AdminPanel = ({ onClose, editingSweet }) => {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-gray-700 font-semibold mb-2">Price ($)</label>
+              <label className="block text-gray-700 font-semibold mb-2">Price (₹)</label>
               <input
                 type="number"
                 step="0.01"
@@ -141,13 +146,18 @@ const AdminPanel = ({ onClose, editingSweet }) => {
 
           <div>
             <label className="block text-gray-700 font-semibold mb-2">Category</label>
-            <input
-              type="text"
+            <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none"
-              placeholder="e.g., Chocolate, Candy, Gummies"
-            />
+              className="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none bg-white"
+            >
+              <option value="">Select Category</option>
+              {CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>

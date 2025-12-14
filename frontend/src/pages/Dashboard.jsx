@@ -5,6 +5,11 @@ import SweetCard from '../components/SweetCard';
 import AdminPanel from '../components/AdminPanel';
 import { Search, Filter, LogOut, Candy } from 'lucide-react';
 
+const CATEGORIES = [
+  "chocolate", "candy", "cookies", "cakes", "pastries",
+  "ice cream", "milk made", "dry fruits", "baked", "others"
+];
+
 const Dashboard = () => {
   const { user, logout, isAdmin } = useAuth();
   const [sweets, setSweets] = useState([]);
@@ -148,15 +153,17 @@ const Dashboard = () => {
               />
             </div>
 
+
+
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none"
             >
               <option value="">All Categories</option>
-              {categories.map((cat) => (
+              {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
-                  {cat}
+                  {cat.charAt(0).toUpperCase() + cat.slice(1)}
                 </option>
               ))}
             </select>
@@ -164,14 +171,14 @@ const Dashboard = () => {
             <div className="flex gap-2">
               <input
                 type="number"
-                placeholder="Min $"
+                placeholder="Min ₹"
                 value={priceRange.min}
                 onChange={(e) => setPriceRange({ ...priceRange, min: e.target.value })}
                 className="w-24 px-3 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none"
               />
               <input
                 type="number"
-                placeholder="Max $"
+                placeholder="Max ₹"
                 value={priceRange.max}
                 onChange={(e) => setPriceRange({ ...priceRange, max: e.target.value })}
                 className="w-24 px-3 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none"

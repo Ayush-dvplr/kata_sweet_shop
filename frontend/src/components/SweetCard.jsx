@@ -42,7 +42,7 @@ const SweetCard = ({ sweet, onPurchase, isAdmin, onEdit, onDelete }) => {
 
         <div className="flex items-center justify-between mb-3">
           <span className="text-2xl font-bold text-pink-600">
-            ${parseFloat(sweet.price).toFixed(2)}
+            ₹{parseFloat(sweet.price).toFixed(2)}
           </span>
           <span className="text-gray-600">
             Stock: <span className="font-semibold">{sweet.stock}</span>
