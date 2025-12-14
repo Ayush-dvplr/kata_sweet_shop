@@ -1,16 +1,70 @@
-# React + Vite
+# Incubytes Sweet Shop - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the frontend client for the Incubytes Sweet Shop application, built with React, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   Node.js (v18 or higher recommended)
+-   npm (comes with Node.js)
 
-## React Compiler
+## Setup & Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1.  Navigate to the frontend directory:
+    ```bash
+    cd frontend
+    ```
 
-## Expanding the ESLint configuration
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Development
+
+To start the development server:
+
+```bash
+npm run dev
+```
+
+The application will typically run at `http://localhost:5173`.
+
+## Configuration (API URL)
+
+The frontend communicates with a backend API. The base URL for this API is defined in `src/api/api.js`.
+
+### Changing the API Base URL
+
+1.  Open the file `src/api/api.js`.
+2.  Locate the `API_BASE_URL` constant at the top of the file.
+
+    ```javascript
+    // src/api/api.js
+    
+    // For local development
+    // const API_BASE_URL = 'http://localhost:8000/api';
+    
+    // For production / deployed backend
+    const API_BASE_URL = 'https://project.altechsolution.in/api';
+    ```
+
+3.  Uncomment the URL appropriate for your environment (Local vs Production) or add your own custom URL.
+4.  Save the file. The changes will take effect immediately in development or upon the next build.
+
+## Building for Production
+
+To create a production-ready build:
+
+```bash
+npm run build
+```
+
+The output will be in the `dist/` directory.
+
+## Linting
+
+To check for code quality issues:
+
+```bash
+npm run lint
+```
