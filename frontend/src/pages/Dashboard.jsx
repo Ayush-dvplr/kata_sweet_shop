@@ -4,10 +4,73 @@ import { useAuth } from '../context/AuthContext';
 import SweetCard from '../components/SweetCard';
 import toast from 'react-hot-toast';
 
-// ... (keep constant)
+import AdminPanel from '../components/AdminPanel';
+import { Search, Filter, LogOut, Candy } from 'lucide-react';
+
+
+const CATEGORIES = [
+  "chocolate", "candy", "cookies", "cakes", "pastries",
+  "ice cream", "milk made", "dry fruits", "baked", "others"
+];
 
 const Dashboard = () => {
-    // ... (keep hooks)
+  const { user, logout, isAdmin } = useAuth();
+  const [sweets, setSweets] = useState([]);
+  const [filteredSweets, setFilteredSweets] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [priceRange, setPriceRange] = useState({ min: '', max: '' });
+  const [showAdminPanel, setShowAdminPanel] = useState(false);
+  const [editingSweet, setEditingSweet] = useState(null);
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetchSweets();
+  }, []);
+
+  useEffect(() => {
+    filterSweets();
+  }, [sweets, searchQuery, selectedCategory, priceRange]);
+
+  const fetchSweets = async () => {
+    try {
+      setLoading(true);
+      const response = await sweetsAPI.getAll();
+      setSweets(response.data);
+
+      const uniqueCategories = [...new Set(response.data.map(s => s.category).filter(Boolean))];
+      setCategories(uniqueCategories);
+    } catch (error) {
+      console.error('Error fetching sweets:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filterSweets = () => {
+    let filtered = [...sweets];
+
+    if (searchQuery) {
+      filtered = filtered.filter(sweet =>
+        sweet.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    if (selectedCategory) {
+      filtered = filtered.filter(sweet => sweet.category === selectedCategory);
+    }
+
+    if (priceRange.min !== '') {
+      filtered = filtered.filter(sweet => parseFloat(sweet.price) >= parseFloat(priceRange.min));
+    }
+
+    if (priceRange.max !== '') {
+      filtered = filtered.filter(sweet => parseFloat(sweet.price) <= parseFloat(priceRange.max));
+    }
+
+    setFilteredSweets(filtered);
+  };
 
   const handlePurchase = async (sweetId) => {
     try {
@@ -147,7 +210,7 @@ const Dashboard = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredSweets.map((sweet) => (
               <SweetCard
-                key={sweet.id}
+                key={sweet._id || sweet.id}
                 sweet={sweet}
                 onPurchase={handlePurchase}
                 isAdmin={isAdmin()}

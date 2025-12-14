@@ -3,12 +3,37 @@ import { sweetsAPI, uploadAPI } from '../api/api';
 import { X, Upload, Plus } from 'lucide-react';
 import toast from 'react-hot-toast';
 
-// ... (CATEGORIES constant)
+const CATEGORIES = [
+  "chocolate", "candy", "cookies", "cakes", "pastries",
+  "ice cream", "milk made", "dry fruits", "baked", "others"
+];
 
 const AdminPanel = ({ onClose, editingSweet }) => {
-// ... (state)
+  const [formData, setFormData] = useState({
+    name: '',
+    price: '',
+    stock: '',
+    category: '',
+    description: '',
+    image: '',
+  });
+  const [imageFile, setImageFile] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [restockAmount, setRestockAmount] = useState('');
 
-  // ... (useEffect)
+  useEffect(() => {
+    if (editingSweet) {
+      setFormData({
+        name: editingSweet.name || '',
+        price: editingSweet.price || '',
+        stock: editingSweet.stock || '',
+        category: editingSweet.category || '',
+        description: editingSweet.description || '',
+        image: editingSweet.image || '',
+      });
+    }
+  }, [editingSweet]);
 
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
@@ -38,7 +63,7 @@ const AdminPanel = ({ onClose, editingSweet }) => {
 
     try {
       if (editingSweet) {
-        await sweetsAPI.update(editingSweet.id, formData);
+        await sweetsAPI.update(editingSweet._id || editingSweet.id, formData);
         toast.success('Sweet updated successfully!');
       } else {
         await sweetsAPI.create(formData);
@@ -56,7 +81,7 @@ const AdminPanel = ({ onClose, editingSweet }) => {
     if (!editingSweet || !restockAmount) return;
 
     try {
-      await sweetsAPI.restock(editingSweet.id, parseInt(restockAmount));
+      await sweetsAPI.restock(editingSweet._id || editingSweet.id, parseInt(restockAmount));
       toast.success('Stock updated successfully!');
       setRestockAmount('');
       onClose();

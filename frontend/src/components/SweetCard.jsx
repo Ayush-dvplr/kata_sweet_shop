@@ -9,7 +9,7 @@ const SweetCard = ({ sweet, onPurchase, isAdmin, onEdit, onDelete }) => {
 
   const handlePurchase = async () => {
     setPurchasing(true);
-    await onPurchase(sweet.id);
+    await onPurchase(sweet._id || sweet.id);
     setPurchasing(false);
   };
 
@@ -74,7 +74,7 @@ const SweetCard = ({ sweet, onPurchase, isAdmin, onEdit, onDelete }) => {
                 Edit
               </button>
               <button
-                onClick={() => onDelete(sweet.id)}
+                onClick={() => onDelete(sweet._id || sweet.id)}
                 className="flex-1 bg-red-500 text-white font-semibold py-2 px-4 rounded-xl hover:bg-red-600 transition-all"
               >
                 Delete
