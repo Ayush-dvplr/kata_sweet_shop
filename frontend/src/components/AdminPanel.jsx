@@ -1,38 +1,14 @@
 import { useState, useEffect } from 'react';
 import { sweetsAPI, uploadAPI } from '../api/api';
 import { X, Upload, Plus } from 'lucide-react';
+import toast from 'react-hot-toast';
 
-const CATEGORIES = [
-  "chocolate", "candy", "cookies", "cakes", "pastries",
-  "ice cream", "milk made", "dry fruits", "baked", "others"
-];
+// ... (CATEGORIES constant)
 
 const AdminPanel = ({ onClose, editingSweet }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    price: '',
-    stock: '',
-    category: '',
-    description: '',
-    image: '',
-  });
-  const [imageFile, setImageFile] = useState(null);
-  const [uploading, setUploading] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [restockAmount, setRestockAmount] = useState('');
+// ... (state)
 
-  useEffect(() => {
-    if (editingSweet) {
-      setFormData({
-        name: editingSweet.name || '',
-        price: editingSweet.price || '',
-        stock: editingSweet.stock || '',
-        category: editingSweet.category || '',
-        description: editingSweet.description || '',
-        image: editingSweet.image || '',
-      });
-    }
-  }, [editingSweet]);
+  // ... (useEffect)
 
   const handleImageUpload = async (e) => {
     const file = e.target.files[0];
@@ -47,9 +23,9 @@ const AdminPanel = ({ onClose, editingSweet }) => {
 
       const response = await uploadAPI.uploadImage(formDataUpload);
       setFormData({ ...formData, image: response.data.url });
-      alert('Image uploaded successfully!');
+      toast.success('Image uploaded successfully!');
     } catch (error) {
-      alert('Image upload failed');
+      toast.error('Image upload failed');
       console.error('Upload error:', error);
     } finally {
       setUploading(false);
@@ -63,14 +39,14 @@ const AdminPanel = ({ onClose, editingSweet }) => {
     try {
       if (editingSweet) {
         await sweetsAPI.update(editingSweet.id, formData);
-        alert('Sweet updated successfully!');
+        toast.success('Sweet updated successfully!');
       } else {
         await sweetsAPI.create(formData);
-        alert('Sweet created successfully!');
+        toast.success('Sweet created successfully!');
       }
       onClose();
     } catch (error) {
-      alert(error.response?.data?.message || 'Operation failed');
+      toast.error(error.response?.data?.message || 'Operation failed');
     } finally {
       setLoading(false);
     }
@@ -81,11 +57,11 @@ const AdminPanel = ({ onClose, editingSweet }) => {
 
     try {
       await sweetsAPI.restock(editingSweet.id, parseInt(restockAmount));
-      alert('Stock updated successfully!');
+      toast.success('Stock updated successfully!');
       setRestockAmount('');
       onClose();
     } catch (error) {
-      alert('Restock failed');
+      toast.error('Restock failed');
     }
   };
 

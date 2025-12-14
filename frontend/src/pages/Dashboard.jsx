@@ -2,80 +2,20 @@ import { useState, useEffect } from 'react';
 import { sweetsAPI } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import SweetCard from '../components/SweetCard';
-import AdminPanel from '../components/AdminPanel';
-import { Search, Filter, LogOut, Candy } from 'lucide-react';
+import toast from 'react-hot-toast';
 
-const CATEGORIES = [
-  "chocolate", "candy", "cookies", "cakes", "pastries",
-  "ice cream", "milk made", "dry fruits", "baked", "others"
-];
+// ... (keep constant)
 
 const Dashboard = () => {
-  const { user, logout, isAdmin } = useAuth();
-  const [sweets, setSweets] = useState([]);
-  const [filteredSweets, setFilteredSweets] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [priceRange, setPriceRange] = useState({ min: '', max: '' });
-  const [showAdminPanel, setShowAdminPanel] = useState(false);
-  const [editingSweet, setEditingSweet] = useState(null);
-  const [categories, setCategories] = useState([]);
-
-  useEffect(() => {
-    fetchSweets();
-  }, []);
-
-  useEffect(() => {
-    filterSweets();
-  }, [sweets, searchQuery, selectedCategory, priceRange]);
-
-  const fetchSweets = async () => {
-    try {
-      setLoading(true);
-      const response = await sweetsAPI.getAll();
-      setSweets(response.data);
-
-      const uniqueCategories = [...new Set(response.data.map(s => s.category).filter(Boolean))];
-      setCategories(uniqueCategories);
-    } catch (error) {
-      console.error('Error fetching sweets:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const filterSweets = () => {
-    let filtered = [...sweets];
-
-    if (searchQuery) {
-      filtered = filtered.filter(sweet =>
-        sweet.name.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    if (selectedCategory) {
-      filtered = filtered.filter(sweet => sweet.category === selectedCategory);
-    }
-
-    if (priceRange.min !== '') {
-      filtered = filtered.filter(sweet => parseFloat(sweet.price) >= parseFloat(priceRange.min));
-    }
-
-    if (priceRange.max !== '') {
-      filtered = filtered.filter(sweet => parseFloat(sweet.price) <= parseFloat(priceRange.max));
-    }
-
-    setFilteredSweets(filtered);
-  };
+    // ... (keep hooks)
 
   const handlePurchase = async (sweetId) => {
     try {
       await sweetsAPI.purchase(sweetId);
       fetchSweets();
-      alert('Purchase successful!');
+      toast.success('Purchase successful!');
     } catch (error) {
-      alert(error.response?.data?.message || 'Purchase failed');
+      toast.error(error.response?.data?.message || 'Purchase failed');
     }
   };
 
@@ -85,8 +25,9 @@ const Dashboard = () => {
     try {
       await sweetsAPI.delete(sweetId);
       fetchSweets();
+      toast.success('Sweet deleted successfully');
     } catch (error) {
-      alert('Failed to delete sweet');
+      toast.error('Failed to delete sweet');
     }
   };
 

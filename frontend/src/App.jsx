@@ -36,9 +36,12 @@ function AppContent() {
   return <Dashboard />;
 }
 
+import { Toaster } from 'react-hot-toast';
+
 function App() {
   return (
     <AuthProvider>
+      <Toaster position="top-right" />
       <AppContent />
     </AuthProvider>
   );
