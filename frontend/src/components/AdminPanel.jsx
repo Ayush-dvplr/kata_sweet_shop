@@ -30,7 +30,7 @@ const AdminPanel = ({ onClose, editingSweet }) => {
         stock: editingSweet.stock || '',
         category: editingSweet.category || '',
         description: editingSweet.description || '',
-        image: editingSweet.image || '',
+        image: (editingSweet.images && editingSweet.images.length > 0) ? editingSweet.images[0] : (editingSweet.image || ''),
       });
     }
   }, [editingSweet]);
@@ -62,11 +62,20 @@ const AdminPanel = ({ onClose, editingSweet }) => {
     setLoading(true);
 
     try {
+    const submitData = {
+      ...formData,
+      images: formData.image ? [formData.image] : []
+    };
+    // remove the singular image field if you want to be clean, or backend ignores it.
+    // simpler to just pass images array.
+
+    // simpler to just pass images array.
+
       if (editingSweet) {
-        await sweetsAPI.update(editingSweet._id || editingSweet.id, formData);
+        await sweetsAPI.update(editingSweet._id || editingSweet.id, submitData);
         toast.success('Sweet updated successfully!');
       } else {
-        await sweetsAPI.create(formData);
+        await sweetsAPI.create(submitData);
         toast.success('Sweet created successfully!');
       }
       onClose();

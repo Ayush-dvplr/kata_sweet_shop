@@ -17,7 +17,7 @@ const SweetCard = ({ sweet, onPurchase, isAdmin, onEdit, onDelete }) => {
     <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2 overflow-hidden border-2 border-pink-100">
       <div className="relative h-48 overflow-hidden bg-gradient-to-br from-pink-50 to-purple-50">
         <img
-          src={imageError ? placeholderImage : sweet.image || placeholderImage}
+          src={imageError ? placeholderImage : (sweet.images && sweet.images.length > 0 ? sweet.images[0] : sweet.image) || placeholderImage}
           alt={sweet.name}
           onError={() => setImageError(true)}
           className="w-full h-full object-cover"
