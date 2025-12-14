@@ -1,27 +1,34 @@
-const { User } = require("../models/users.model");
+const jwt = require("jsonwebtoken");
+const User = require("../models/users.model");
 
-
-const isValidAdmin = async (req, res, next) => {
+const isAuthenticated = async (req, res, next) => {
     try {
-        //check if user is admin from jwt in header
-        const token = req.headers.authorization.split(" ")[1];
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        if (decoded.role !== "admin") {
-            return res.status(401).json({ error: "Unauthorized" });
+        const authHeader = req.headers.authorization;
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+            return res.status(401).json({ error: "Unauthorized: No token provided" });
         }
-        //also verify if user exists and is admin
+
+        const token = authHeader.split(" ")[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || "fallback_secret");
+
         const user = await User.findById(decoded.id);
         if (!user) {
-            return res.status(401).json({ error: "Unauthorized" });
+            return res.status(401).json({ error: "Unauthorized: User not found" });
         }
-        if (user.role !== "admin") {
-            return res.status(401).json({ error: "Unauthorized" });
-        }
+
+        req.user = user;
         next();
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        return res.status(401).json({ error: "Unauthorized: Invalid token" });
     }
-}
+};
 
-module.exports = isValidAdmin;
+const isValidAdmin = (req, res, next) => {
+    // This expects isAuthenticated to have run first
+    if (!req.user || req.user.role !== "admin") {
+        return res.status(401).json({ error: "Unauthorized: Admin access required" });
+    }
+    next();
+};
 
+module.exports = { isAuthenticated, isValidAdmin };
